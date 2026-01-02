@@ -69,6 +69,9 @@ importers:
       vitest:
         specifier: ^4.0.16
         version: 4.0.16(@types/node@20.14.8)(@vitest/browser-playwright@4.0.16)(jsdom@26.1.0)(msw@2.12.7(@types/node@20.14.8)(typescript@5.9.3))
+      vitest-browser-preact:
+        specifier: ^1.0.0
+        version: 1.0.0(preact@10.28.1)(vitest@4.0.16)
 
   examples/qwik:
     devDependencies:
@@ -132,6 +135,9 @@ importers:
 
   examples/solid:
     devDependencies:
+      '@solidjs/testing-library':
+        specifier: ^0.8.10
+        version: 0.8.10(solid-js@1.9.10)
       '@vitest/browser-playwright':
         specifier: ^4.0.16
         version: 4.0.16(msw@2.12.7(@types/node@20.14.8)(typescript@5.9.3))(playwright@1.57.0)(vite@7.3.0(@types/node@20.14.8))(vitest@4.0.16)
@@ -153,6 +159,9 @@ importers:
       vitest:
         specifier: ^4.0.16
         version: 4.0.16(@types/node@20.14.8)(@vitest/browser-playwright@4.0.16)(jsdom@26.1.0)(msw@2.12.7(@types/node@20.14.8)(typescript@5.9.3))
+      vitest-browser-solid:
+        specifier: ^1.0.1
+        version: 1.0.1(solid-js@1.9.10)(vitest@4.0.16)
 
   examples/svelte:
     devDependencies:
@@ -1303,6 +1312,16 @@ packages:
     resolution: {integrity: sha512-hYT5d3YNdSh3mbCU1gwQyPgQd3T2ne0A3KG8KSBdav5TiBg6eInVmV+TeR5uHufiIgSFg0XsOWGW5/RhNcSvPg==}
     cpu: [x64]
     os: [win32]
+
+  '@solidjs/testing-library@0.8.10':
+    resolution: {integrity: sha512-qdeuIerwyq7oQTIrrKvV0aL9aFeuwTd86VYD3afdq5HYEwoox1OBTJy4y8A3TFZr8oAR0nujYgCzY/8wgHGfeQ==}
+    engines: {node: '>= 14'}
+    peerDependencies:
+      '@solidjs/router': '>=0.9.0'
+      solid-js: '>=1.0.0'
+    peerDependenciesMeta:
+      '@solidjs/router':
+        optional: true
 
   '@standard-schema/spec@1.1.0':
     resolution: {integrity: sha512-l2aFy5jALhniG5HgqrD6jXLi/rUWrKvqN/qJx6yoJsgKhblVd+iqqU4RCXavm/jPityDo5TCvKMnpjKnOriy0w==}
@@ -3181,6 +3200,13 @@ packages:
       vite:
         optional: true
 
+  vitest-browser-preact@1.0.0:
+    resolution: {integrity: sha512-b8Z6FhGR1mpcIi8AlUl3l/DZ1YGg1dQDcVZpDEzXL9kVUItonnAN/D3omTAxr8IIWeY4sK61FfCtHnihkQ5w/g==}
+    engines: {node: ^18.0.0 || >=20.0.0}
+    peerDependencies:
+      preact: ^10.0.0
+      vitest: ^4.0.16
+
   vitest-browser-qwik@0.1.0:
     resolution: {integrity: sha512-Lr0lT9luQEa6ZRbgaH1V012rbl+h7kZcwIcfilXxjoS2x7t6N9wL8pQVlXdDb598pGbZ321OZQoek7Q43SgI4g==}
     peerDependencies:
@@ -3201,6 +3227,13 @@ packages:
         optional: true
       '@types/react-dom':
         optional: true
+
+  vitest-browser-solid@1.0.1:
+    resolution: {integrity: sha512-2vVwkX/zmksRgmzarldKWu93meKObPN6Ttv18D8LE9CXU9pEuTrDc3sI/lendKG6L+dOycUkSgOwrGnCLllCRw==}
+    engines: {node: ^18.0.0 || >=20.0.0}
+    peerDependencies:
+      solid-js: ^1.8.0
+      vitest: ^4.0.16
 
   vitest-browser-svelte@2.0.1:
     resolution: {integrity: sha512-z7GFio7vxaOolY+xwPUMEKuwL4KcPzB8+bepA9F0Phqag/TJ4j7IAGSwm4Y/FBh7KznsP+7aEIllMay0qDpFXw==}
@@ -4304,6 +4337,11 @@ snapshots:
 
   '@rollup/rollup-win32-x64-msvc@4.54.0':
     optional: true
+
+  '@solidjs/testing-library@0.8.10(solid-js@1.9.10)':
+    dependencies:
+      '@testing-library/dom': 10.4.1
+      solid-js: 1.9.10
 
   '@standard-schema/spec@1.1.0': {}
 
@@ -6750,6 +6788,11 @@ snapshots:
     optionalDependencies:
       vite: 7.3.0(@types/node@20.14.8)
 
+  vitest-browser-preact@1.0.0(preact@10.28.1)(vitest@4.0.16):
+    dependencies:
+      preact: 10.28.1
+      vitest: 4.0.16(@types/node@20.14.8)(@vitest/browser-playwright@4.0.16)(jsdom@26.1.0)(msw@2.12.7(@types/node@20.14.8)(typescript@5.9.3))
+
   vitest-browser-qwik@0.1.0(@builder.io/qwik@1.18.0(vite@7.3.0(@types/node@20.14.8)))(vite@7.3.0(@types/node@20.14.8))(vitest@4.0.16):
     dependencies:
       '@builder.io/qwik': 1.18.0(vite@7.3.0(@types/node@20.14.8))
@@ -6768,6 +6811,11 @@ snapshots:
     optionalDependencies:
       '@types/react': 19.2.7
       '@types/react-dom': 19.2.3(@types/react@19.2.7)
+
+  vitest-browser-solid@1.0.1(solid-js@1.9.10)(vitest@4.0.16):
+    dependencies:
+      solid-js: 1.9.10
+      vitest: 4.0.16(@types/node@20.14.8)(@vitest/browser-playwright@4.0.16)(jsdom@26.1.0)(msw@2.12.7(@types/node@20.14.8)(typescript@5.9.3))
 
   vitest-browser-svelte@2.0.1(svelte@5.46.1)(vitest@4.0.16):
     dependencies:
